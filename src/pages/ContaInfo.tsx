@@ -1,21 +1,28 @@
-import { Text } from "@chakra-ui/react"
-import { Link } from "react-router-dom"
+import { Box, Text } from "@chakra-ui/react"
+import { Link as RouterLink, Navigate } from "react-router-dom"
+import { useContext } from "react"
+import { AppContext } from "../components/AppContext"
 
 const ContaInfo = () => { 
+    const { user } = useContext(AppContext)
+
+    if (!user) {
+        return <Navigate to='/' replace />
+    }
+
     return (
-        <>
+        <Box backgroundColor='white' borderRadius='25px' margin='25px' padding='25px'>
             <Text fontSize='3xl' fontWeight='bold'>
                 Informações da conta
             </Text>
-            <Link to='/conta/1'>
-                <Text fontSize='xl'>
-                    Conta
+            <Text fontSize='xl'>Nome: {user.name}</Text>
+            <Text fontSize='xl'>Email: {user.email}</Text>
+            <RouterLink to={`/conta/${user.id}`}>
+                <Text fontSize='xl' textDecoration='underline'>
+                    Acessar conta
                 </Text>
-            </Link>
-            <a href='/conta/1'>
-                Link com tag a
-            </a>
-        </>
+            </RouterLink>
+        </Box>
     )
 }
 

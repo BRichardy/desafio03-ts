@@ -1,30 +1,24 @@
-import { createContext, useEffect, useState } from "react"
-import { getAllLocalStorage } from "../services/storage"
+import { createContext, Dispatch, ReactNode, SetStateAction, useState } from "react"
+import { getStoredUser, StoredUser } from "../services/storage"
 
 interface IAppContext {
-    user: string,
+    user: StoredUser | null,
     isLoggedIn: boolean,
-    setIsLoggedIn: (isLoggedIn: boolean) => void
+    setUser: Dispatch<SetStateAction<StoredUser | null>>
 }
   
-export const AppContext = createContext({} as IAppContext)
+export const AppContext = createContext<IAppContext>({
+    user: null,
+    isLoggedIn: false,
+    setUser: () => undefined
+})
   
-export const AppContextProvider = ({ children }: any) => {
-    const [ isLoggedIn, setIsLoggedIn ] = useState<boolean>(false)
-
-    const storage = getAllLocalStorage()
-
-    useEffect(() => {
-      if(storage){
-        const { login } = JSON.parse(storage)
-        setIsLoggedIn(login)
-      }
-    }, [])
-
-    const user = 'nathally'
+export const AppContextProvider = ({ children }: { children: ReactNode }) => {
+    const [ user, setUser ] = useState<StoredUser | null>(getStoredUser)
+    const isLoggedIn = user !== null
   
     return (
-      <AppContext.Provider value={{ user, isLoggedIn, setIsLoggedIn }}>
+      <AppContext.Provider value={{ user, isLoggedIn, setUser }}>
         { children }
       </AppContext.Provider>
     )

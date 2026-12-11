@@ -1,5 +1,5 @@
 import { useContext } from "react"
-import { Route, Routes } from "react-router-dom"
+import { Navigate, Route, Routes } from "react-router-dom"
 import { AppContext } from "./components/AppContext"
 import Conta from "./pages/Conta"
 import ContaInfo from "./pages/ContaInfo"
@@ -10,9 +10,10 @@ const MainRoutes = () => {
 
     return(
         <Routes>
-            <Route path='/' element={<Home />} />
-            <Route path='/conta/:id' element={ isLoggedIn ? <Conta /> : <Home/> } />
-            <Route path='/infoconta' element={<ContaInfo />} />
+            <Route path='/' element={isLoggedIn ? <Navigate to='/infoconta' replace /> : <Home />} />
+            <Route path='/conta/:id' element={isLoggedIn ? <Conta /> : <Navigate to='/' replace />} />
+            <Route path='/infoconta' element={isLoggedIn ? <ContaInfo /> : <Navigate to='/' replace />} />
+            <Route path='*' element={<Navigate to='/' replace />} />
         </Routes>
     )
 }
