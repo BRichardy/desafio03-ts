@@ -34,6 +34,8 @@ desenvolvido por [Nathally Souza](https://github.com/nathyts)
   - Caso a usuária não esteja logada, deve ser mantida na página com a tela de login
   - Escreva os testes unitários para as funções criadas ou refatoradas.
 
-[ ] Fazer o deploy no Netlify e compartilhar o link da página
+[x] Fazer o deploy no Netlify e compartilhar o link da página
 
 Para o deploy no Netlify, use `npm run build` como comando de build e `build` como diretório de publicação.
+
+Link do deploy: [https://desafio03dio.netlify.app/](https://desafio03dio.netlify.app/)
